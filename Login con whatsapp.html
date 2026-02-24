@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamer Access Panel</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#020202;
+font-family:monospace;
+overflow:hidden;
+color:white;
+}
+
+/* partículas */
+#particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:0;
+}
+
+/* caja gamer */
+.login{
+position:relative;
+z-index:1;
+width:260px;
+padding:25px;
+background:#050505cc;
+border-radius:14px;
+text-align:center;
+border:2px solid;
+animation:borderRGB 4s linear infinite;
+box-shadow:0 0 35px #ff00ff55;
+}
+
+@keyframes borderRGB{
+0%{border-color:#ff0000;}
+25%{border-color:#00ffff;}
+50%{border-color:#ff00ff;}
+75%{border-color:#00ff00;}
+100%{border-color:#ff0000;}
+}
+
+h3{
+margin-top:0;
+color:#00ffff;
+text-shadow:0 0 12px #00ffff;
+}
+
+/* inputs */
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+background:black;
+border:1px solid #00ffff;
+color:#00ffff;
+outline:none;
+border-radius:6px;
+box-shadow:0 0 10px #00ffff44 inset;
+}
+
+/* botones */
+button{
+width:100%;
+padding:11px;
+margin-top:10px;
+border:none;
+color:white;
+font-weight:bold;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+/* whatsapp */
+.whatsapp{
+background:linear-gradient(45deg,#25d366,#128c7e);
+box-shadow:0 0 20px #25d366;
+}
+
+.whatsapp:hover{
+transform:scale(1.05);
+}
+
+/* access */
+.access{
+background:linear-gradient(45deg,#ff00ff,#00ffff,#ff0000);
+box-shadow:0 0 25px #ff00ff;
+}
+
+.access:hover{
+transform:scale(1.05);
+box-shadow:0 0 35px #00ffff;
+}
+
+/* firma */
+.footer{
+margin-top:10px;
+font-size:12px;
+color:#ff00ff;
+text-shadow:0 0 10px #ff00ff;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="login">
+<h3>GAMER PANEL</h3>
+
+<input id="user" placeholder="USERNAME">
+<input id="pass" type="password" placeholder="PASSWORD">
+
+<button class="whatsapp" onclick="whatsapp()">WHATSAPP</button>
+<button class="access" onclick="login()">ACCESS</button>
+
+<div class="footer">by Starlux Mods</div>
+</div>
+
+<script>
+/* partículas gamer */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<100;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*3,
+speed:Math.random()*1.5
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#ff00ff";
+
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ctx.fill();
+
+p.y+=p.speed;
+if(p.y>canvas.height)p.y=0;
+});
+
+requestAnimationFrame(draw);
+}
+draw();
+
+/* botones */
+function whatsapp(){
+window.open("https://wa.me/");
+}
+
+function login(){
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(window.Android){
+window.Android.sendData(u,p);
+}else{
+alert("Gamer Access: "+u+" / "+p);
+}
+}
+</script>
+
+</body>
+</html>
